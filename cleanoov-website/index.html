@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleanoov - Supervision et nettoyage intelligent des panneaux solaires</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #065f46 100%);
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(17,24,39,0.7), rgba(17,24,39,0.7)), url('public/images/hero_background.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed w-full z-50 top-0">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="public/images/logo.png" alt="Cleanoov Logo" class="h-10 w-auto mr-3">
+                    <!--span class="text-2xl font-bold text-gray-800">Cleanoov</span-->
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-gray-700 hover:text-emerald-600 transition">Accueil</a>
+                    <a href="#apropos" class="text-gray-700 hover:text-emerald-600 transition">À propos</a>
+                    <a href="#services" class="text-gray-700 hover:text-emerald-600 transition">Services</a>
+                    <a href="#impact" class="text-gray-700 hover:text-emerald-600 transition">Impact</a>
+                    <a href="#equipe" class="text-gray-700 hover:text-emerald-600 transition">Équipe</a>
+                    <a href="#faq" class="text-gray-700 hover:text-emerald-600 transition">FAQ</a>
+                    <a href="#contact" class="text-gray-700 hover:text-emerald-600 transition">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="md:hidden hidden mt-4 pb-4" id="mobile-menu">
+                <a href="#accueil" class="block py-2 text-gray-700">Accueil</a>
+                <a href="#apropos" class="block py-2 text-gray-700">À propos</a>
+                <a href="#services" class="block py-2 text-gray-700">Services</a>
+                <a href="#impact" class="block py-2 text-gray-700">Impact</a>
+                <a href="#equipe" class="block py-2 text-gray-700">Équipe</a>
+                <a href="#faq" class="block py-2 text-gray-700">FAQ</a>
+                <a href="#contact" class="block py-2 text-gray-700">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-bg min-h-screen flex items-center text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    Maximisez votre production d'énergie
+                </h1>
+                <h2 class="text-2xl md:text-3xl mb-8 text-emerald-300">
+                    Protégez votre investissement
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 leading-relaxed">
+                    La saleté sur vos panneaux peut réduire votre production jusqu'à 30%.
+                </p>
+                <p class="text-lg mb-10 leading-relaxed">
+                    Cleanoov offre un pack complet de supervision de production des panneaux solaires à travers des solutions de nettoyage, diagnostic et diagnostic préventif assistées par l'intelligence artificielle, assurant ainsi une optimisation durable du rendement et une réduction des coûts d'entretien.
+                </p>
+                <div class="space-x-4">
+                    <a href="#services" class="bg-emerald-600 hover:bg-emerald-700 px-8 py-4 rounded-lg text-lg font-semibold inline-block transition">
+                        Découvrir nos solutions
+                    </a>
+                    <a href="#contact" class="border-2 border-white hover:bg-white hover:text-gray-800 px-8 py-4 rounded-lg text-lg font-semibold inline-block transition">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section id="apropos" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">À propos de Cleanoov</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Cleanoov révolutionne la maintenance des panneaux solaires en Tunisie avec des solutions innovantes d'intelligence artificielle et de robotique.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Notre mission</h3>
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        Nous maximisons la performance des installations solaires grâce à une supervision intelligente, 
+                        un nettoyage automatisé et un diagnostic prédictif, contribuant ainsi à l'accélération de la 
+                        transition énergétique en Tunisie et en Afrique.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">70%</div>
+                            <div class="text-gray-700">Économie d'eau</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">15-25%</div>
+                            <div class="text-gray-700">Augmentation de rendement</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="public/images/supervision_panneaux_8.jpg" alt="Supervision panneaux" class="rounded-lg shadow-lg">
+                    <img src="public/images/logiciel_diagnostic_1.png" alt="Logiciel diagnostic" class="rounded-lg shadow-lg">
+                    <img src="public/images/robot_brush_3.jpg" alt="Robot de nettoyage" class="rounded-lg shadow-lg">
+                    <img src="public/images/supervision_panneaux_6.png" alt="Interface supervision" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Nos solutions</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Trois solutions innovantes adaptées à tous les types d'installations solaires
+                </p>
+            </div>
+            
+            <!-- Brush Mode -->
+            <div class="service-card bg-white rounded-xl shadow-xl p-8 mb-12">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-brush text-emerald-600 text-3xl mr-4"></i>
+                            <h3 class="text-3xl font-bold text-gray-800">Brush Mode</h3>
+                        </div>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            Conçu spécialement pour le nettoyage des panneaux solaires, optimisé pour éliminer poussière, 
+                            sable et encrassement sans abîmer la surface.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Adapté aux stations domestiques et industrielles de taille moyenne
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Idéal pour installations résidentielles et commerciales
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Système de contrôle d'eau pour une consommation minimale
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Efficacité maximale garantie
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="public/images/brush_mode.png" alt="Brush Mode - Nettoyage panneaux solaires" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robot Save -->
+            <div class="service-card bg-white rounded-xl shadow-xl p-8 mb-12">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="md:order-2">
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-robot text-emerald-600 text-3xl mr-4"></i>
+                            <h3 class="text-3xl font-bold text-gray-800">Robot Save</h3>
+                        </div>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            Dédié aux centrales photovoltaïques de grande capacité, capable de nettoyer de vastes surfaces 
+                            avec une efficacité optimale et un minimum de durée d'intervention.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Diagnostic intelligent intégré en temps réel
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Détection des fissures et évaluation de l'état des cellules
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Bilan final précis du rendement après nettoyage
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Système de recyclage d'eau performant
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:order-1">
+                        <img src="public/images/robot_brush_9.webp" alt="Robot Save - Diagnostic intelligent" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logiciel de supervision -->
+            <div class="service-card bg-white rounded-xl shadow-xl p-8">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <i class="fas fa-laptop-code text-emerald-600 text-3xl mr-4"></i>
+                            <h3 class="text-3xl font-bold text-gray-800">Logiciel de supervision</h3>
+                        </div>
+                        <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                            Plateforme centralisée de suivi en temps réel regroupant toutes les données de nettoyage, 
+                            diagnostic et rendement énergétique avec intelligence artificielle intégrée.
+                        </p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Anticipation des pannes et prévision de baisse de production
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Recommandations d'actions correctives automatiques
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Visualisation claire des performances et alertes
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-emerald-600 mr-3"></i>
+                                Tableau de bord interactif accessible à distance
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="public/images/software_supervision.png" alt="Logiciel de supervision" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-20 gradient-bg text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6">Notre impact</h2>
+                <p class="text-xl max-w-3xl mx-auto">
+                    Contribution significative à la transition énergétique et à l'efficacité des installations solaires
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-leaf text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Transition énergétique</h3>
+                    <p class="leading-relaxed">
+                        Maximise la production des centrales solaires, accélère l'adoption des énergies renouvelables 
+                        et réduit la dépendance aux énergies fossiles.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tint text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Réduction consommation d'eau</h3>
+                    <p class="leading-relaxed">
+                        Nos systèmes de nettoyage optimisés utilisent jusqu'à <strong>70% moins d'eau</strong> 
+                        que les méthodes traditionnelles pour un nettoyage durable.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-white bg-opacity-20 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Amélioration efficacité</h3>
+                    <p class="leading-relaxed">
+                        Grâce à l'IA, maintient les panneaux solaires à leur performance maximale, 
+                        augmentant leur rendement énergétique de <strong>15 à 25%</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Équipe Section -->
+    <section id="equipe" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Notre équipe</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Trois fondateurs passionnés par l'innovation et la transition énergétique
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-xl p-8 text-center">
+                    <img src="public/images/souleymen.png" alt="Soulaymen Bayoudh" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Soulaymen Bayoudh</h3>
+                    <p class="text-gray-600 mb-4">Co-fondateur & CEO</p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Expert en énergies renouvelables avec une vision claire pour révolutionner 
+                        la maintenance des installations solaires en Afrique.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-xl p-8 text-center">
+                    <img src="public/images/ilef.png" alt="Ilef Sfar" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Ilef Sfar</h3>
+                    <p class="text-gray-600 mb-4">Co-fondatrice & CTO</p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Spécialiste en intelligence artificielle et robotique, responsable du développement 
+                        des solutions technologiques innovantes de Cleanoov.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-xl p-8 text-center">
+                    <img src="public/images/Ali.jpg" alt="Ali Barhoumi" class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Ali Barhoumi</h3>
+                    <p class="text-gray-600 mb-4">Co-fondateur & COO</p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Expert en opérations et développement commercial, responsable de la croissance 
+                        et de l'expansion de Cleanoov sur le marché africain.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Questions fréquentes</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Toutes les réponses à vos questions sur l'entretien et la performance de vos panneaux solaires
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="faq-item bg-white rounded-xl shadow-lg">
+                    <button class="faq-question w-full text-left p-6 focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-gray-800">
+                                Mes panneaux solaires perdent-ils en performance ?
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Les panneaux solaires peuvent perdre jusqu'à 15 % de rendement à cause de la saleté. 
+                            Une couche de poussière, de sable, de pollution, de pollen ou de fientes d'oiseaux 
+                            bloque partiellement les rayons du soleil, réduit la production d'énergie et affecte 
+                            la performance globale de votre installation. Dans les cas les plus sévères, un panneau 
+                            très sale peut perdre jusqu'à 30 % de son rendement.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-lg">
+                    <button class="faq-question w-full text-left p-6 focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-gray-800">
+                                Quand faut-il nettoyer les panneaux photovoltaïques ?
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Il est recommandé de nettoyer vos panneaux au moins trois fois par an, idéalement au 
+                            printemps et à l'automne. Selon votre environnement (zone urbaine, agricole, bord de mer, 
+                            toiture plate…), un nettoyage plus fréquent peut être nécessaire. De plus, si vous 
+                            constatez une baisse de rendement, c'est souvent le signe que vos panneaux sont encrassés : 
+                            un nettoyage rapide ou un diagnostic s'impose pour restaurer leur performance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-lg">
+                    <button class="faq-question w-full text-left p-6 focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-gray-800">
+                                Puis-je nettoyer mes panneaux solaires moi-même ?
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Oui, mais uniquement si vous disposez des moyens nécessaires. Le nettoyage doit être 
+                            effectué depuis le sol à l'aide d'un balai télescopique et d'un équipement adapté. 
+                            Utilisez de l'eau déminéralisée, à température ambiante, de préférence le matin ou 
+                            en fin de journée pour éviter les chocs thermiques. Si vos panneaux sont difficiles 
+                            d'accès ou en hauteur, il est préférable de faire appel à un professionnel pour 
+                            assurer votre sécurité et protéger votre installation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-xl shadow-lg">
+                    <button class="faq-question w-full text-left p-6 focus:outline-none">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xl font-semibold text-gray-800">
+                                Quels produits et outils utiliser pour un nettoyage efficace ?
+                            </h3>
+                            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+                        </div>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-700 leading-relaxed">
+                            Utilisez uniquement de l'eau à température ambiante, idéalement déminéralisée, et 
+                            des outils doux comme une brosse souple ou un balai télescopique. Les produits ménagers, 
+                            l'eau trop chaude ou trop froide, les appareils haute pression et les brosses dures sont 
+                            interdits, car ils peuvent endommager les panneaux et réduire leur performance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Contactez-nous</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Prêt à maximiser la performance de vos panneaux solaires ? Contactez notre équipe d'experts
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-xl shadow-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Envoyez-nous un message</h3>
+                    <form class="space-y-6" id="contact-form">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nom complet</label>
+                            <input type="text" id="name" name="name" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Informations de contact</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-emerald-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Email</h4>
+                                    <p class="text-gray-700">cleanoov@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-emerald-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Téléphone</h4>
+                                    <p class="text-gray-700">56300599</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-emerald-600 text-xl mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Adresse</h4>
+                                    <p class="text-gray-700">Avenue el mourouj<br>Mahdia, Tunisie</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-xl p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Suivez-nous</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://www.facebook.com/profile.php?id=61577362184751&locale=fr_FR" class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg transition" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="http://youtube.com/post/UgkxOwPpy3NbUbG8p5bjqSIqQucJkTzCtTh7?si=g_hQAKFdsmyYJO9_" class="bg-red-600 hover:bg-red-700 text-white p-3 rounded-lg transition" target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="public/images/logo.png" alt="Cleanoov Logo" class="h-8 w-auto mr-3 filter brightness-0 invert">
+                        <span class="text-xl font-bold">Cleanoov</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Révolutionner la maintenance des panneaux solaires avec l'intelligence artificielle 
+                        et la robotique pour maximiser la production d'énergie renouvelable.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition">Brush Mode</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Robot Save</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Supervision IA</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Entreprise</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#apropos" class="hover:text-white transition">À propos</a></li>
+                        <li><a href="#equipe" class="hover:text-white transition">Équipe</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>cleanoov@gmail.com</li>
+                        <li>56300599</li>
+                        <li>Mahdia, Tunisie</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Cleanoov. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FAQ toggle
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                const icon = this.querySelector('i');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                        item.querySelector('.faq-question i').style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current FAQ item
+                faqItem.classList.toggle('active');
+                const answer = faqItem.querySelector('.faq-answer');
+                const isActive = faqItem.classList.contains('active');
+                
+                if (isActive) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Contact form handling with email configuration
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const message = formData.get('message');
+            
+            // Create email content
+            const emailBody = `
+Nouveau message depuis le site Cleanoov :
+
+Nom: ${name}
+Email: ${email}
+Téléphone: ${phone}
+
+Message:
+${message}
+
+---
+Envoyé depuis le formulaire de contact du site Cleanoov
+            `;
+            
+            // Create mailto link
+            //const mailtoLink = `mailto:cleanoov@gmail.com?subject=Nouveau message depuis le site Cleanoov - ${name}&body=${encodeURIComponent(emailBody)}`;
+            const mailtoLink = `mailto:soulaymenbayoudh10@gmail.com?subject=Nouveau message depuis le site Cleanoov - ${name}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            alert('Votre client email va s\'ouvrir avec votre message prêt à envoyer vers cleanoov@gmail.com');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('bg-white', 'shadow-lg');
+            } else {
+                header.classList.remove('bg-white', 'shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
